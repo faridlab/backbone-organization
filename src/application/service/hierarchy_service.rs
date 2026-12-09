@@ -16,8 +16,7 @@ use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::infrastructure::persistence::{
-    BranchHierarchyRow, BranchRepository, CompanyHierarchyRow, CompanyRepository,
-    DepartmentHierarchyRow, DepartmentRepository,
+    BranchRepository, CompanyRepository, DepartmentHierarchyRow, DepartmentRepository,
 };
 
 // ---------------------------------------------------------------------------

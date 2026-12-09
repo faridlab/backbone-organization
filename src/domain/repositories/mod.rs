@@ -5,10 +5,9 @@
 //! DDD Repository traits - define persistence contracts for aggregates.
 //! Implementations should be in the infrastructure layer.
 
-
 pub mod branch_repository;
-pub mod company_repository;
 pub mod company_industry_repository;
+pub mod company_repository;
 pub mod department_repository;
 pub mod industry_repository;
 pub mod level_repository;
@@ -18,56 +17,30 @@ pub mod structure_repository;
 
 // Re-exports
 pub use branch_repository::{
-    BranchRepository,
-    BranchPaginationParams,
-    BranchPaginatedResult,
-    BranchFilter,
-};
-pub use company_repository::{
-    CompanyRepository,
-    CompanyPaginationParams,
-    CompanyPaginatedResult,
-    CompanyFilter,
+    BranchFilter, BranchPaginatedResult, BranchPaginationParams, BranchRepository,
 };
 pub use company_industry_repository::{
+    CompanyIndustryFilter, CompanyIndustryPaginatedResult, CompanyIndustryPaginationParams,
     CompanyIndustryRepository,
-    CompanyIndustryPaginationParams,
-    CompanyIndustryPaginatedResult,
-    CompanyIndustryFilter,
+};
+pub use company_repository::{
+    CompanyFilter, CompanyPaginatedResult, CompanyPaginationParams, CompanyRepository,
 };
 pub use department_repository::{
-    DepartmentRepository,
-    DepartmentPaginationParams,
-    DepartmentPaginatedResult,
-    DepartmentFilter,
+    DepartmentFilter, DepartmentPaginatedResult, DepartmentPaginationParams, DepartmentRepository,
 };
 pub use industry_repository::{
-    IndustryRepository,
-    IndustryPaginationParams,
-    IndustryPaginatedResult,
-    IndustryFilter,
+    IndustryFilter, IndustryPaginatedResult, IndustryPaginationParams, IndustryRepository,
 };
 pub use level_repository::{
-    LevelRepository,
-    LevelPaginationParams,
-    LevelPaginatedResult,
-    LevelFilter,
+    LevelFilter, LevelPaginatedResult, LevelPaginationParams, LevelRepository,
 };
 pub use org_unit_repository::{
-    OrgUnitRepository,
-    OrgUnitPaginationParams,
-    OrgUnitPaginatedResult,
-    OrgUnitFilter,
+    OrgUnitFilter, OrgUnitPaginatedResult, OrgUnitPaginationParams, OrgUnitRepository,
 };
 pub use position_repository::{
-    PositionRepository,
-    PositionPaginationParams,
-    PositionPaginatedResult,
-    PositionFilter,
+    PositionFilter, PositionPaginatedResult, PositionPaginationParams, PositionRepository,
 };
 pub use structure_repository::{
-    StructureRepository,
-    StructurePaginationParams,
-    StructurePaginatedResult,
-    StructureFilter,
+    StructureFilter, StructurePaginatedResult, StructurePaginationParams, StructureRepository,
 };

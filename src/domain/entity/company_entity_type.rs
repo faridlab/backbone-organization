@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "company_entity_type", rename_all = "snake_case")]
 pub enum CompanyEntityType {
+    #[default]
     Pt,
     Cv,
     Firma,
@@ -47,13 +46,7 @@ impl FromStr for CompanyEntityType {
             "yayasan" => Ok(Self::Yayasan),
             "bumn" => Ok(Self::Bumn),
             "other" => Ok(Self::Other),
-            _ => Err(format!("Unknown CompanyEntityType variant: {}", s)),
+            _ => Err(format!("Unknown CompanyEntityType variant: {s}")),
         }
-    }
-}
-
-impl Default for CompanyEntityType {
-    fn default() -> Self {
-        Self::Pt
     }
 }

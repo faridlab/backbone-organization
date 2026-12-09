@@ -7,17 +7,11 @@
 
 use std::sync::Arc;
 
-use axum::{
-    extract::State,
-    http::StatusCode,
-    response::IntoResponse,
-    routing::post,
-    Json, Router,
-};
+use axum::{extract::State, http::StatusCode, response::IntoResponse, routing::post, Json, Router};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use crate::application::service::{OnboardError, OnboardRequest, OnboardingService};
+use crate::application::service::{OnboardRequest, OnboardingService};
 
 #[derive(Debug, Deserialize)]
 pub struct OnboardCompanyBody {

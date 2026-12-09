@@ -8,8 +8,8 @@ pub mod error;
 pub use error::{ServiceError, ServiceResult};
 
 pub mod branch_service;
-pub mod company_service;
 pub mod company_industry_service;
+pub mod company_service;
 pub mod department_service;
 pub mod industry_service;
 pub mod level_service;
@@ -17,28 +17,28 @@ pub mod org_unit_service;
 pub mod position_service;
 pub mod structure_service;
 
-
-pub use branch_service::BranchService;
-pub use company_service::CompanyService;
-pub use company_industry_service::CompanyIndustryService;
-pub use department_service::DepartmentService;
-pub use industry_service::IndustryService;
-pub use level_service::LevelService;
-pub use org_unit_service::OrgUnitService;
-pub use position_service::PositionService;
-pub use structure_service::StructureService;
 pub use branch_service::BranchRowRules;
-pub use company_service::CompanyRowRules;
+pub use branch_service::BranchService;
 pub use company_industry_service::CompanyIndustryRowRules;
+pub use company_industry_service::CompanyIndustryService;
+pub use company_service::CompanyRowRules;
+pub use company_service::CompanyService;
 pub use department_service::DepartmentRowRules;
+pub use department_service::DepartmentService;
 pub use industry_service::IndustryRowRules;
+pub use industry_service::IndustryService;
 pub use level_service::LevelRowRules;
+pub use level_service::LevelService;
 pub use org_unit_service::OrgUnitRowRules;
+pub use org_unit_service::OrgUnitService;
 pub use position_service::PositionRowRules;
+pub use position_service::PositionService;
 pub use structure_service::StructureRowRules;
+pub use structure_service::StructureService;
 
 /// A `BranchService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_branch_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::BranchRepository>,
 ) -> BranchService {
@@ -47,6 +47,7 @@ pub fn build_branch_service(
 
 /// A `CompanyService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_company_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::CompanyRepository>,
 ) -> CompanyService {
@@ -55,22 +56,27 @@ pub fn build_company_service(
 
 /// A `CompanyIndustryService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_company_industry_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::CompanyIndustryRepository>,
 ) -> CompanyIndustryService {
-    CompanyIndustryService::with_repository(repository).with_guard(std::sync::Arc::new(CompanyIndustryRowRules))
+    CompanyIndustryService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(CompanyIndustryRowRules))
 }
 
 /// A `DepartmentService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_department_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::DepartmentRepository>,
 ) -> DepartmentService {
-    DepartmentService::with_repository(repository).with_guard(std::sync::Arc::new(DepartmentRowRules))
+    DepartmentService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(DepartmentRowRules))
 }
 
 /// A `IndustryService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_industry_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::IndustryRepository>,
 ) -> IndustryService {
@@ -79,6 +85,7 @@ pub fn build_industry_service(
 
 /// A `LevelService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_level_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::LevelRepository>,
 ) -> LevelService {
@@ -87,6 +94,7 @@ pub fn build_level_service(
 
 /// A `OrgUnitService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_org_unit_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::OrgUnitRepository>,
 ) -> OrgUnitService {
@@ -95,6 +103,7 @@ pub fn build_org_unit_service(
 
 /// A `PositionService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_position_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::PositionRepository>,
 ) -> PositionService {
@@ -103,6 +112,7 @@ pub fn build_position_service(
 
 /// A `StructureService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_structure_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::StructureRepository>,
 ) -> StructureService {

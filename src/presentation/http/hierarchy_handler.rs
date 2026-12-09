@@ -18,8 +18,7 @@ use serde::Serialize;
 use uuid::Uuid;
 
 use crate::application::service::{
-    BranchHierarchy, CompanyHierarchy, CompanyInfo, DepartmentNode, HierarchyError,
-    HierarchyService,
+    BranchHierarchy, CompanyHierarchy, CompanyInfo, DepartmentNode, HierarchyService,
 };
 
 #[derive(Debug, Serialize)]
@@ -182,7 +181,14 @@ mod route_match_tests {
     async fn the_hierarchy_route_matches_a_company_id() {
         let app = create_hierarchy_routes(Arc::new(HierarchyService::new(lazy_pool())));
         let uri = format!("/companies/{}/hierarchy", uuid::Uuid::new_v4());
-        let res = app.oneshot(Request::get(uri).body(Body::empty()).unwrap()).await.unwrap();
-        assert_ne!(res.status(), StatusCode::NOT_FOUND, "axum 0.7 names a parameter :id; a brace is a literal segment");
+        let res = app
+            .oneshot(Request::get(uri).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_ne!(
+            res.status(),
+            StatusCode::NOT_FOUND,
+            "axum 0.7 names a parameter :id; a brace is a literal segment"
+        );
     }
 }
