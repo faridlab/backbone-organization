@@ -1,15 +1,14 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "branch_type", rename_all = "snake_case")]
 pub enum BranchType {
     HeadOffice,
+    #[default]
     Branch,
     Warehouse,
     Outlet,
@@ -38,13 +37,7 @@ impl FromStr for BranchType {
             "warehouse" => Ok(Self::Warehouse),
             "outlet" => Ok(Self::Outlet),
             "factory" => Ok(Self::Factory),
-            _ => Err(format!("Unknown BranchType variant: {}", s)),
+            _ => Err(format!("Unknown BranchType variant: {s}")),
         }
-    }
-}
-
-impl Default for BranchType {
-    fn default() -> Self {
-        Self::Branch
     }
 }

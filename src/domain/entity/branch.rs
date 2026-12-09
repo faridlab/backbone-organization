@@ -1,21 +1,29 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
 use uuid::Uuid;
 
+use super::AuditMetadata;
 use super::BranchType;
 use super::OrgStatus;
-use super::AuditMetadata;
 
-/// Strongly-typed ID for Branch
+/// Strongly-typed ID for `Branch`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct BranchId(pub Uuid);
 
 impl BranchId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for BranchId {
@@ -32,23 +40,31 @@ impl std::str::FromStr for BranchId {
 }
 
 impl From<Uuid> for BranchId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<BranchId> for Uuid {
-    fn from(id: BranchId) -> Self { id.0 }
+    fn from(id: BranchId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for BranchId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for BranchId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Branch {
     pub id: Uuid,
     pub code: String,
@@ -65,18 +81,26 @@ pub struct Branch {
     pub country: String,
     pub status: OrgStatus,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl Branch {
-    /// Create a builder for Branch
+    /// Create a builder for `Branch`
+    #[must_use]
     pub fn builder() -> BranchBuilder {
         <BranchBuilder as Default>::default()
     }
 
-    /// Create a new Branch with required fields
-    pub fn new(code: String, name: String, branch_type: BranchType, is_head_office: bool, country: String, status: OrgStatus) -> Self {
+    /// Create a new `Branch` with required fields
+    #[must_use]
+    pub fn new(
+        code: String,
+        name: String,
+        branch_type: BranchType,
+        is_head_office: bool,
+        country: String,
+        status: OrgStatus,
+    ) -> Self {
         Self {
             id: Uuid::new_v4(),
             code,
@@ -97,102 +121,119 @@ impl Branch {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> BranchId {
         BranchId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
 
     /// Get the current status
+    #[must_use]
     pub fn status(&self) -> &OrgStatus {
         &self.status
     }
-
 
     // ==========================================================
     // Fluent Setters (with_* for optional fields)
     // ==========================================================
 
-    /// Set the npwp field (chainable)
+    /// Set the `npwp` field (chainable)
+    #[must_use]
     pub fn with_npwp(mut self, value: String) -> Self {
         self.npwp = Some(value);
         self
     }
 
-    /// Set the email field (chainable)
+    /// Set the `email` field (chainable)
+    #[must_use]
     pub fn with_email(mut self, value: String) -> Self {
         self.email = Some(value);
         self
     }
 
-    /// Set the phone field (chainable)
+    /// Set the `phone` field (chainable)
+    #[must_use]
     pub fn with_phone(mut self, value: String) -> Self {
         self.phone = Some(value);
         self
     }
 
-    /// Set the address field (chainable)
+    /// Set the `address` field (chainable)
+    #[must_use]
     pub fn with_address(mut self, value: String) -> Self {
         self.address = Some(value);
         self
     }
 
-    /// Set the city field (chainable)
+    /// Set the `city` field (chainable)
+    #[must_use]
     pub fn with_city(mut self, value: String) -> Self {
         self.city = Some(value);
         self
     }
 
-    /// Set the province field (chainable)
+    /// Set the `province` field (chainable)
+    #[must_use]
     pub fn with_province(mut self, value: String) -> Self {
         self.province = Some(value);
         self
     }
 
-    /// Set the postal_code field (chainable)
+    /// Set the `postal_code` field (chainable)
+    #[must_use]
     pub fn with_postal_code(mut self, value: String) -> Self {
         self.postal_code = Some(value);
         self
@@ -207,49 +248,74 @@ impl Branch {
         for (key, value) in fields {
             match key.as_str() {
                 "code" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.code = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.code = v;
+                    }
                 }
                 "name" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.name = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.name = v;
+                    }
                 }
                 "branch_type" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.branch_type = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.branch_type = v;
+                    }
                 }
                 "is_head_office" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.is_head_office = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.is_head_office = v;
+                    }
                 }
                 "npwp" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.npwp = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.npwp = v;
+                    }
                 }
                 "email" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.email = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.email = v;
+                    }
                 }
                 "phone" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.phone = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.phone = v;
+                    }
                 }
                 "address" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.address = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.address = v;
+                    }
                 }
                 "city" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.city = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.city = v;
+                    }
                 }
                 "province" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.province = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.province = v;
+                    }
                 }
                 "postal_code" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.postal_code = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.postal_code = v;
+                    }
                 }
                 "country" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.country = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.country = v;
+                    }
                 }
                 "status" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.status = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.status = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for Branch {
@@ -272,8 +338,8 @@ impl backbone_core::PersistentEntity for Branch {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -309,10 +375,10 @@ impl backbone_orm::EntityRepoMeta for Branch {
     }
 }
 
-/// Builder for Branch entity
+/// Builder for the `Branch` entity
 ///
-/// Provides a fluent API for constructing Branch instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `Branch` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct BranchBuilder {
     code: Option<String>,
@@ -331,87 +397,102 @@ pub struct BranchBuilder {
 }
 
 impl BranchBuilder {
-    /// Set the code field (required)
+    /// Set the `code` field (required)
+    #[must_use]
     pub fn code(mut self, value: String) -> Self {
         self.code = Some(value);
         self
     }
 
-    /// Set the name field (required)
+    /// Set the `name` field (required)
+    #[must_use]
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }
 
-    /// Set the branch_type field (default: `BranchType::default()`)
+    /// Set the `branch_type` field (default: `BranchType::default()`)
+    #[must_use]
     pub fn branch_type(mut self, value: BranchType) -> Self {
         self.branch_type = Some(value);
         self
     }
 
-    /// Set the is_head_office field (default: `false`)
+    /// Set the `is_head_office` field (default: `false`)
+    #[must_use]
     pub fn is_head_office(mut self, value: bool) -> Self {
         self.is_head_office = Some(value);
         self
     }
 
-    /// Set the npwp field (optional)
+    /// Set the `npwp` field (optional)
+    #[must_use]
     pub fn npwp(mut self, value: String) -> Self {
         self.npwp = Some(value);
         self
     }
 
-    /// Set the email field (optional)
+    /// Set the `email` field (optional)
+    #[must_use]
     pub fn email(mut self, value: String) -> Self {
         self.email = Some(value);
         self
     }
 
-    /// Set the phone field (optional)
+    /// Set the `phone` field (optional)
+    #[must_use]
     pub fn phone(mut self, value: String) -> Self {
         self.phone = Some(value);
         self
     }
 
-    /// Set the address field (optional)
+    /// Set the `address` field (optional)
+    #[must_use]
     pub fn address(mut self, value: String) -> Self {
         self.address = Some(value);
         self
     }
 
-    /// Set the city field (optional)
+    /// Set the `city` field (optional)
+    #[must_use]
     pub fn city(mut self, value: String) -> Self {
         self.city = Some(value);
         self
     }
 
-    /// Set the province field (optional)
+    /// Set the `province` field (optional)
+    #[must_use]
     pub fn province(mut self, value: String) -> Self {
         self.province = Some(value);
         self
     }
 
-    /// Set the postal_code field (optional)
+    /// Set the `postal_code` field (optional)
+    #[must_use]
     pub fn postal_code(mut self, value: String) -> Self {
         self.postal_code = Some(value);
         self
     }
 
-    /// Set the country field (default: `"ID".to_string()`)
+    /// Set the `country` field (default: `"ID".to_string()`)
+    #[must_use]
     pub fn country(mut self, value: String) -> Self {
         self.country = Some(value);
         self
     }
 
-    /// Set the status field (default: `OrgStatus::default()`)
+    /// Set the `status` field (default: `OrgStatus::default()`)
+    #[must_use]
     pub fn status(mut self, value: OrgStatus) -> Self {
         self.status = Some(value);
         self
     }
 
-    /// Build the Branch entity
+    /// Build the `Branch` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<Branch, String> {
         let code = self.code.ok_or_else(|| "code is required".to_string())?;
         let name = self.name.ok_or_else(|| "name is required".to_string())?;

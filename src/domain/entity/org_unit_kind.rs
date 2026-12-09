@@ -1,15 +1,14 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "org_unit_kind", rename_all = "snake_case")]
 pub enum OrgUnitKind {
     Root,
+    #[default]
     Company,
     Branch,
 }
@@ -32,13 +31,7 @@ impl FromStr for OrgUnitKind {
             "root" => Ok(Self::Root),
             "company" => Ok(Self::Company),
             "branch" => Ok(Self::Branch),
-            _ => Err(format!("Unknown OrgUnitKind variant: {}", s)),
+            _ => Err(format!("Unknown OrgUnitKind variant: {s}")),
         }
-    }
-}
-
-impl Default for OrgUnitKind {
-    fn default() -> Self {
-        Self::Company
     }
 }

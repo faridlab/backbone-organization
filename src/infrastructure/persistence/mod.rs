@@ -4,10 +4,9 @@
 //!
 //! Uses backbone-orm's `DatabaseOperations<T>` trait.
 
-mod branch_repository;
-mod company_repository;
+mod entity_io;
+
 mod company_industry_repository;
-mod department_repository;
 mod industry_repository;
 mod level_repository;
 mod org_unit_repository;
@@ -17,10 +16,7 @@ mod structure_repository;
 // Custom persistence modules
 
 // Re-exports
-pub use branch_repository::BranchRepository;
-pub use company_repository::CompanyRepository;
 pub use company_industry_repository::CompanyIndustryRepository;
-pub use department_repository::DepartmentRepository;
 pub use industry_repository::IndustryRepository;
 pub use level_repository::LevelRepository;
 pub use org_unit_repository::OrgUnitRepository;
@@ -29,9 +25,8 @@ pub use structure_repository::StructureRepository;
 
 // Re-export backbone-orm types
 pub use backbone_orm::repository::{
-    DatabaseOperations, PostgresRepository,
-    PaginationParams, PaginationInfo, PaginatedResult,
-    FilterParams, FilterCondition, SortParams, SortDirection,
+    DatabaseOperations, FilterCondition, FilterParams, PaginatedResult, PaginationInfo,
+    PaginationParams, PostgresRepository, SortDirection, SortParams,
 };
 
 // Re-export custom persistence types
