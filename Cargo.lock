@@ -275,7 +275,7 @@ dependencies = [
 
 [[package]]
 name = "backbone-organization"
-version = "0.12.2"
+version = "0.13.0"
 dependencies = [
  "anyhow",
  "async-trait",
