@@ -30,3 +30,10 @@ designed ownership, contained unsafe, pure core, structure, naming, reuse, depen
 the CI gate). Full text: [`docs/handbook/rust-rules.md`](https://github.com/faridlab/metaphora/blob/main/docs/handbook/rust-rules.md)
 in metaphora. Cite the code (for example `NS04`) in reviews and commits.
 <!-- rust-rules:end -->
+
+## Database tests
+
+The integration tests under `tests/` read `DATABASE_URL` (owner-capable, migrations applied beforehand)
+and fall back to `localhost:5433/backbone_organization` only when it is unset. The restricted-role
+probe in `integrity_probes.rs` connects to the same host, port and database with only the user and
+password replaced, so any port works.

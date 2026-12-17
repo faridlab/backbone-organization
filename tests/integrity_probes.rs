@@ -8,7 +8,8 @@
 //!     body.
 //! These hit the ROUTES (via tower oneshot), not the services — closing the structural blind spot
 //! the golden suite had (it only ever constructed services directly).
-//! Requires DATABASE_URL (defaults to local dev Postgres on :5433).
+//! Requires DATABASE_URL (defaults to local dev Postgres on :5433). The probe role
+//! connects to the same host, port and database (only the user and password differ).
 //!
 //! The guarded surface ships BARE of auth (ADR-0029, the org-composed shape): token validation
 //! and unit-tree resolution belong to the composing service's org guard and are proven by ITS
@@ -24,17 +25,22 @@ use axum::body::Body;
 use axum::http::{header, Request, StatusCode};
 use axum::middleware::Next;
 use backbone_auth::org::OrgContext;
+use sqlx::postgres::PgConnectOptions;
 use sqlx::PgPool;
 use tower::ServiceExt;
 use uuid::Uuid;
 
 use backbone_organization::{create_guarded_organization_routes, OrganizationModule};
 
-async fn pool() -> PgPool {
-    let url = std::env::var("DATABASE_URL").unwrap_or_else(|_| {
+/// `DATABASE_URL`, else the module dev database on :5433.
+fn database_url() -> String {
+    std::env::var("DATABASE_URL").unwrap_or_else(|_| {
         "postgresql://postgres:postgres@localhost:5433/backbone_organization".to_string()
-    });
-    PgPool::connect(&url).await.unwrap()
+    })
+}
+
+async fn pool() -> PgPool {
+    PgPool::connect(&database_url()).await.unwrap()
 }
 
 async fn module(pool: &PgPool) -> OrganizationModule {
@@ -356,10 +362,13 @@ async fn half_fence_default_denies_non_owner_role() {
     .await
     .expect("probe role bootstrap needs an owner-capable DATABASE_URL");
 
-    let after_at = std::env::var("DATABASE_URL")
-        .unwrap_or_else(|_| "postgresql://postgres:postgres@localhost:5433/backbone_organization".to_string());
-    let after_at = after_at.rsplit('@').next().unwrap();
-    let probe = PgPool::connect(&format!("postgresql://{ROLE}:{PW}@{after_at}")).await.unwrap();
+    // Same host, port and database as the admin pool; only the user and password change.
+    let probe_options = database_url()
+        .parse::<PgConnectOptions>()
+        .expect("DATABASE_URL must be a valid Postgres URL")
+        .username(ROLE)
+        .password(PW);
+    let probe = PgPool::connect_with(probe_options).await.unwrap();
 
     // Seed rows as owner so the read has something to be denied.
     let cid = seed_company(&admin, &code("DENY")).await;
